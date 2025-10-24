@@ -9,15 +9,17 @@ import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen">
+    <div className="min-h-screen relative overflow-x-hidden">
       <ParticleCanvas />
       <div className="relative z-10">
         <Header />
-        <Hero />
-        <About />
-        <Programs />
-        <AITools />
-        <Contact />
+        <main>
+          <Hero />
+          <About />
+          <Programs />
+          <AITools />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </div>

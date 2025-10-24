@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,82 +7,87 @@ export const Contact = () => {
     email: "",
     message: ""
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setSubmitted(true);
     setFormData({ name: "", email: "", message: "" });
     
     setTimeout(() => {
-      setIsSubmitted(false);
+      setSubmitted(false);
     }, 5000);
   };
 
   return (
-    <section id="contact" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-charcoal">
-            Get In Touch
-          </h2>
-          <p className="text-center text-foreground/70 mb-12">
-            Ready to join our programs? Have questions? We'd love to hear from you!
-          </p>
+    <section id="contact" className="py-24 md:py-32 bg-background">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Get In <span className="text-primary">Touch</span>
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              Ready to empower your youth journey? Contact us to learn more about our programs.
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium mb-2 text-foreground">
+          <form onSubmit={handleSubmit} className="bg-card rounded-3xl p-8 md:p-12 shadow-2xl border border-border">
+            <div className="mb-6">
+              <label htmlFor="name" className="block text-sm font-semibold mb-3">
                 Name
               </label>
-              <Input
+              <input
                 type="text"
+                id="name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full p-4 rounded-2xl border-2 border-border focus:border-primary focus:outline-none bg-background text-foreground transition-all"
                 required
-                className="rounded-2xl"
-                placeholder="Your full name"
+                placeholder="Your name"
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-2 text-foreground">
+            <div className="mb-6">
+              <label htmlFor="email" className="block text-sm font-semibold mb-3">
                 Email
               </label>
-              <Input
+              <input
                 type="email"
+                id="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full p-4 rounded-2xl border-2 border-border focus:border-primary focus:outline-none bg-background text-foreground transition-all"
                 required
-                className="rounded-2xl"
                 placeholder="your.email@example.com"
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-2 text-foreground">
+            <div className="mb-8">
+              <label htmlFor="message" className="block text-sm font-semibold mb-3">
                 Message
               </label>
-              <Textarea
+              <textarea
+                id="message"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full h-40 p-4 rounded-2xl border-2 border-border focus:border-primary focus:outline-none resize-none bg-background text-foreground transition-all"
                 required
-                className="min-h-[150px] rounded-2xl resize-none"
-                placeholder="Tell us what you're interested in..."
+                placeholder="Tell us about your interest in our programs..."
               />
             </div>
 
             <Button
               type="submit"
-              className="w-full bg-primary hover:bg-primary/90 rounded-2xl py-6 text-lg"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-7 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
             >
               Send Message
             </Button>
 
-            {isSubmitted && (
-              <div className="bg-primary/10 border-2 border-primary rounded-2xl p-4 text-center">
-                <p className="text-primary font-medium">
-                  Terima kasih! We will get back to you shortly.
+            {submitted && (
+              <div className="mt-6 p-6 bg-primary/10 border-2 border-primary rounded-2xl text-center animate-fade-in">
+                <p className="text-primary font-semibold text-lg">
+                  ✓ Terima kasih! We will get back to you shortly.
                 </p>
               </div>
             )}

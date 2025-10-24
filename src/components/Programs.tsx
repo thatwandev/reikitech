@@ -44,39 +44,41 @@ const programs = [
 
 export const Programs = () => {
   return (
-    <section id="programs" className="py-20 bg-secondary">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-charcoal">
-            Our Programs
-          </h2>
-          <p className="text-center text-foreground/70 mb-12 max-w-2xl mx-auto">
-            Comprehensive programs designed to equip Malaysian youth with the skills and mindset for thriving in the AI era
-          </p>
+    <section id="programs" className="py-24 md:py-32 bg-background">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Our <span className="text-accent">Programs</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Comprehensive programs designed to equip Malaysian youth with the skills and mindset for thriving in the AI era
+            </p>
+          </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8">
             {programs.map((program, index) => (
               <div
                 key={index}
-                className={`bg-card rounded-3xl p-8 border-2 ${program.color} shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2`}
+                className="group bg-card rounded-3xl p-8 border border-border shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
               >
-                <div className={`${program.iconColor} mb-6 inline-block p-4 bg-background rounded-2xl`}>
-                  <program.icon size={32} />
+                <div className={`${program.iconColor} mb-6 inline-flex p-5 bg-secondary/50 rounded-2xl group-hover:scale-110 transition-transform duration-300`}>
+                  <program.icon size={36} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-card-foreground">
+                <h3 className="text-2xl font-bold mb-4">
                   {program.title}
                 </h3>
-                <p className="text-card-foreground/80 mb-6">
+                <p className="text-muted-foreground mb-6 leading-relaxed">
                   {program.description}
                 </p>
-                <ul className="space-y-2">
+                <div className="space-y-3 pt-4 border-t border-border">
                   {program.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start text-sm text-card-foreground/70">
-                      <span className={`${program.iconColor} mr-2 mt-1`}>✓</span>
-                      {feature}
-                    </li>
+                    <div key={idx} className="flex items-start">
+                      <span className={`${program.iconColor} mr-3 mt-0.5 font-bold`}>✓</span>
+                      <span className="text-sm text-muted-foreground">{feature}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>
