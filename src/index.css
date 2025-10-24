@@ -9,38 +9,38 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 210 10% 20%;
+    --foreground: 240 15% 25%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 10% 20%;
+    --card-foreground: 240 15% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 10% 20%;
+    --popover-foreground: 240 15% 25%;
 
-    --primary: 180 50% 55%;
+    --primary: 260 70% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 10% 88%;
-    --secondary-foreground: 210 10% 20%;
+    --secondary: 240 10% 92%;
+    --secondary-foreground: 240 15% 25%;
 
-    --muted: 210 10% 88%;
-    --muted-foreground: 210 10% 45%;
+    --muted: 240 10% 92%;
+    --muted-foreground: 240 10% 50%;
 
-    --accent: 250 80% 65%;
+    --accent: 190 85% 55%;
     --accent-foreground: 0 0% 100%;
 
-    --coral: 15 80% 65%;
+    --coral: 25 90% 65%;
     --coral-foreground: 0 0% 100%;
 
-    --charcoal: 210 10% 20%;
-    --misty: 210 10% 88%;
+    --charcoal: 240 15% 25%;
+    --misty: 240 10% 92%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 10% 85%;
-    --input: 210 10% 90%;
-    --ring: 180 50% 55%;
+    --border: 240 10% 88%;
+    --input: 240 10% 92%;
+    --ring: 260 70% 60%;
 
     --radius: 1rem;
 
@@ -62,39 +62,39 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 210 10% 15%;
+    --background: 240 15% 12%;
     --foreground: 0 0% 98%;
 
-    --card: 210 10% 18%;
+    --card: 240 15% 16%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 210 10% 18%;
+    --popover: 240 15% 16%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 180 50% 55%;
+    --primary: 260 70% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 10% 25%;
+    --secondary: 240 10% 22%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 210 10% 25%;
-    --muted-foreground: 210 10% 65%;
+    --muted: 240 10% 22%;
+    --muted-foreground: 240 10% 70%;
 
-    --accent: 250 80% 65%;
+    --accent: 190 85% 60%;
     --accent-foreground: 0 0% 100%;
 
-    --coral: 15 80% 65%;
+    --coral: 25 90% 68%;
     --coral-foreground: 0 0% 100%;
 
     --charcoal: 0 0% 98%;
-    --misty: 210 10% 25%;
+    --misty: 240 10% 22%;
 
     --destructive: 0 62.8% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 10% 25%;
-    --input: 210 10% 25%;
-    --ring: 180 50% 55%;
+    --border: 240 10% 22%;
+    --input: 240 10% 22%;
+    --ring: 260 70% 65%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
