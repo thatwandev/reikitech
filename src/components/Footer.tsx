@@ -1,60 +1,20 @@
+import logo from "@/assets/reiki-tech-logo.png";
+
 export const Footer = () => {
   return (
-    <footer className="bg-card border-t border-border py-16">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-12 mb-12">
-            <div>
-              <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Reiki Solutions
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Empowering Malaysian youth through mental wellness and AI readiness.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4 text-lg">Quick Links</h4>
-              <ul className="space-y-3">
-                <li>
-                  <a href="#about" className="text-muted-foreground hover:text-primary transition-colors">
-                    About Us
-                  </a>
-                </li>
-                <li>
-                  <a href="#programs" className="text-muted-foreground hover:text-primary transition-colors">
-                    Programs
-                  </a>
-                </li>
-                <li>
-                  <a href="#ai-tools" className="text-muted-foreground hover:text-primary transition-colors">
-                    AI Tools
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-4 text-lg">Connect With Us</h4>
-              <div className="space-y-3">
-                <p className="text-muted-foreground">
-                  <span className="font-medium">Email:</span> hello@reikisolutions.my
-                </p>
-                <p className="text-muted-foreground">
-                  <span className="font-medium">Phone:</span> +60 3-1234 5678
-                </p>
-              </div>
-            </div>
+    <footer className="border-t border-border py-14 bg-background">
+      <div className="container mx-auto px-6 md:px-10">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="Reiki Tech" className="h-8 w-8 object-contain invert" />
+            <span className="font-display text-lg tracking-widest">REIKI<span className="text-primary">.</span></span>
           </div>
-
-          <div className="border-t border-border pt-8 text-center text-muted-foreground text-sm">
-            <p>&copy; {new Date().getFullYear()} Reiki Solutions. All rights reserved.</p>
-          </div>
+          <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">
+            Where Intelligence Meets Strategy
+          </p>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Reiki Consulting. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
