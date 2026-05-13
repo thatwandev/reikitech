@@ -2,150 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Reiki Consulting brand tokens. All colors HSL.
+   Black #0A0A0A, White #F5F3EF, Gold #C8A96E (light #E8D5A8, dark #8B6B35), Mid #2A2A2A, Muted #6B6B6B */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 15% 25%;
+    --background: 0 0% 4%;            /* #0A0A0A */
+    --foreground: 36 27% 95%;         /* #F5F3EF */
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 15% 25%;
+    --card: 0 0% 7%;
+    --card-foreground: 36 27% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 15% 25%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 36 27% 95%;
 
-    --primary: 260 70% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 38 45% 60%;            /* #C8A96E gold */
+    --primary-foreground: 0 0% 6%;
 
-    --secondary: 240 10% 92%;
-    --secondary-foreground: 240 15% 25%;
+    --secondary: 0 0% 16%;            /* #2A2A2A */
+    --secondary-foreground: 36 27% 95%;
 
-    --muted: 240 10% 92%;
-    --muted-foreground: 240 10% 50%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;     /* #6B6B6B-ish */
 
-    --accent: 190 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 38 60% 78%;             /* gold light #E8D5A8 */
+    --accent-foreground: 0 0% 6%;
 
-    --coral: 25 90% 65%;
-    --coral-foreground: 0 0% 100%;
+    --gold: 38 45% 60%;
+    --gold-light: 38 60% 78%;
+    --gold-dark: 35 44% 38%;
 
-    --charcoal: 240 15% 25%;
-    --misty: 240 10% 92%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 10% 88%;
-    --input: 240 10% 92%;
-    --ring: 260 70% 60%;
+    --border: 38 45% 60% / 0.25;      /* informational only */
+    --input: 0 0% 16%;
+    --ring: 38 45% 60%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 36 27% 95%;
+    --sidebar-primary: 38 45% 60%;
+    --sidebar-primary-foreground: 0 0% 6%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 36 27% 95%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 38 45% 60%;
   }
 
+  /* Single brand mode — dark mirrors root */
   .dark {
-    --background: 240 15% 12%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 15% 16%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 15% 16%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 260 70% 65%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 240 10% 22%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 10% 22%;
-    --muted-foreground: 240 10% 70%;
-
-    --accent: 190 85% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --coral: 25 90% 68%;
-    --coral-foreground: 0 0% 100%;
-
-    --charcoal: 0 0% 98%;
-    --misty: 240 10% 22%;
-
-    --destructive: 0 62.8% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 240 10% 22%;
-    --input: 240 10% 22%;
-    --ring: 260 70% 65%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 4%;
+    --foreground: 36 27% 95%;
+    --card: 0 0% 7%;
+    --card-foreground: 36 27% 95%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 36 27% 95%;
+    --primary: 38 45% 60%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 36 27% 95%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 38 60% 78%;
+    --accent-foreground: 0 0% 6%;
+    --border: 38 45% 60% / 0.25;
+    --input: 0 0% 16%;
+    --ring: 38 45% 60%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border transition-colors duration-200;
+    @apply border-border;
   }
-
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
   }
-
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+    font-weight: 400;
   }
 }
 
 @layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+  .font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+  .font-serif-display { font-family: 'DM Serif Display', serif; }
+  .font-body { font-family: 'DM Sans', sans-serif; }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: hsl(var(--primary));
   }
 
+  .hairline {
+    width: 60px;
+    height: 1px;
+    background: hsl(var(--primary));
+  }
+
+  .animate-float { animation: float 6s ease-in-out infinite; }
   @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
   }
 
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
+  .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
   @keyframes fadeIn {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
 }
