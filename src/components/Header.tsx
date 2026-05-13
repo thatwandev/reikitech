@@ -42,19 +42,21 @@ export const Header = () => {
             ))}
           </ul>
 
-          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-6 tracking-[0.2em] uppercase text-xs">
-              Contact Us
-            </Button>
-          </a>
-
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-6 tracking-[0.2em] uppercase text-xs">
+                Contact Us
+              </Button>
+            </a>
+            <ThemeToggle />
+            <button
+              className="md:hidden p-2 text-foreground"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {open && (
