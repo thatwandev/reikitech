@@ -1,6 +1,6 @@
 // Update these two values to point at your real WhatsApp number / email handler.
 // Use international format without "+" or spaces, e.g. 60123456789
-export const WHATSAPP_NUMBER = "60123456789";
+export const WHATSAPP_NUMBER = "601133400475";
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hi Reiki Consulting, I'd like to learn more about your AI training and consulting.";
 
