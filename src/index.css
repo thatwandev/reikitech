@@ -35,7 +35,7 @@
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 38 45% 60% / 0.25;      /* informational only */
+    --border: 0 0% 18%;
     --input: 0 0% 16%;
     --ring: 38 45% 60%;
 
@@ -67,7 +67,7 @@
     --muted-foreground: 0 0% 60%;
     --accent: 38 60% 78%;
     --accent-foreground: 0 0% 6%;
-    --border: 38 45% 60% / 0.25;
+    --border: 0 0% 18%;
     --input: 0 0% 16%;
     --ring: 38 45% 60%;
   }
