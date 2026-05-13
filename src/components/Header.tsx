@@ -1,67 +1,78 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/reiki-tech-logo.png";
+import { Button } from "@/components/ui/button";
+import { buildWhatsAppUrl } from "@/lib/site-config";
+
+const links = [
+  { id: "hero", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "trainings", label: "Trainings" },
+  { id: "testimonials", label: "Testimonials" },
+];
 
 export const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMenuOpen(false);
-    }
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
   };
 
-  const navLinks = [
-    { id: "hero", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "programs", label: "Programs" },
-    { id: "ai-tools", label: "AI Tools" },
-    { id: "contact", label: "Contact" },
-  ];
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <nav className="container mx-auto px-6 md:px-12 py-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Reiki Solutions
-          </h1>
-          
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-lg border-b border-border">
+      <nav className="container mx-auto px-6 md:px-10 py-4">
+        <div className="flex items-center justify-between gap-6">
+          <button onClick={() => scrollTo("hero")} className="flex items-center gap-3">
+            <img src={logo} alt="Reiki Tech logo" className="h-9 w-9 object-contain invert" />
+            <span className="font-display text-xl tracking-widest text-foreground">REIKI<span className="text-primary">.</span></span>
           </button>
 
           <ul className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <li key={link.id}>
+            {links.map((l) => (
+              <li key={l.id}>
                 <button
-                  onClick={() => scrollToSection(link.id)}
-                  className="px-4 py-2 rounded-full hover:bg-secondary transition-all font-medium text-foreground/80 hover:text-foreground"
+                  onClick={() => scrollTo(l.id)}
+                  className="px-4 py-2 text-xs tracking-[0.2em] uppercase text-foreground/70 hover:text-primary transition-colors"
                 >
-                  {link.label}
+                  {l.label}
                 </button>
               </li>
             ))}
           </ul>
+
+          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-6 tracking-[0.2em] uppercase text-xs">
+              Contact Us
+            </Button>
+          </a>
+
+          <button
+            className="md:hidden p-2 text-foreground"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
 
-        {isMenuOpen && (
-          <ul className="md:hidden mt-4 space-y-2 pb-4">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <button
-                  onClick={() => scrollToSection(link.id)}
-                  className="block w-full text-left py-3 px-4 rounded-xl hover:bg-secondary transition-colors font-medium"
-                >
-                  {link.label}
-                </button>
-              </li>
+        {open && (
+          <div className="md:hidden mt-4 pb-4 space-y-1 border-t border-border pt-4">
+            {links.map((l) => (
+              <button
+                key={l.id}
+                onClick={() => scrollTo(l.id)}
+                className="block w-full text-left py-3 px-2 text-xs tracking-[0.2em] uppercase text-foreground/80 hover:text-primary"
+              >
+                {l.label}
+              </button>
             ))}
-          </ul>
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="block pt-2">
+              <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none tracking-[0.2em] uppercase text-xs">
+                Contact Us
+              </Button>
+            </a>
+          </div>
         )}
       </nav>
     </header>
