@@ -82,7 +82,7 @@ export const EmailPopup = () => {
           <X size={18} />
         </button>
 
-        <img src={logo} alt="Reiki Tech" className="h-10 w-10 object-contain invert mb-6" />
+        <img src={logo} alt="Reiki Tech" className="h-10 w-10 object-contain dark:invert mb-6" />
         <p className="eyebrow mb-3">Stay Informed</p>
         <h3 id="email-popup-title" className="font-display text-3xl md:text-4xl mb-3">
           Insights From <span className="text-primary">Reiki.</span>

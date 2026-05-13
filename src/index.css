@@ -7,48 +7,49 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;            /* #0A0A0A */
-    --foreground: 36 27% 95%;         /* #F5F3EF */
+    /* Light mode — warm white background, deep charcoal text, gold accent */
+    --background: 36 27% 96%;         /* #F5F3EF */
+    --foreground: 0 0% 6%;            /* #0A0A0A */
 
-    --card: 0 0% 7%;
-    --card-foreground: 36 27% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 36 27% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
 
-    --primary: 38 45% 60%;            /* #C8A96E gold */
-    --primary-foreground: 0 0% 6%;
+    --primary: 35 44% 38%;            /* deeper gold for contrast on light */
+    --primary-foreground: 36 27% 96%;
 
-    --secondary: 0 0% 16%;            /* #2A2A2A */
-    --secondary-foreground: 36 27% 95%;
+    --secondary: 36 20% 90%;
+    --secondary-foreground: 0 0% 6%;
 
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 60%;     /* #6B6B6B-ish */
+    --muted: 36 15% 88%;
+    --muted-foreground: 0 0% 35%;
 
-    --accent: 38 60% 78%;             /* gold light #E8D5A8 */
+    --accent: 38 45% 60%;
     --accent-foreground: 0 0% 6%;
 
-    --gold: 38 45% 60%;
+    --gold: 35 44% 38%;
     --gold-light: 38 60% 78%;
-    --gold-dark: 35 44% 38%;
+    --gold-dark: 35 44% 28%;
 
-    --destructive: 0 70% 55%;
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 16%;
-    --ring: 38 45% 60%;
+    --border: 36 15% 82%;
+    --input: 36 15% 88%;
+    --ring: 35 44% 38%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 36 27% 95%;
-    --sidebar-primary: 38 45% 60%;
-    --sidebar-primary-foreground: 0 0% 6%;
-    --sidebar-accent: 0 0% 16%;
-    --sidebar-accent-foreground: 36 27% 95%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 38 45% 60%;
+    --sidebar-background: 36 27% 96%;
+    --sidebar-foreground: 0 0% 6%;
+    --sidebar-primary: 35 44% 38%;
+    --sidebar-primary-foreground: 36 27% 96%;
+    --sidebar-accent: 36 20% 90%;
+    --sidebar-accent-foreground: 0 0% 6%;
+    --sidebar-border: 36 15% 82%;
+    --sidebar-ring: 35 44% 38%;
   }
 
   /* Single brand mode — dark mirrors root */

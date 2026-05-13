@@ -6,7 +6,7 @@ export const Footer = () => {
       <div className="container mx-auto px-6 md:px-10">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Reiki Tech" className="h-8 w-8 object-contain invert" />
+            <img src={logo} alt="Reiki Tech" className="h-8 w-8 object-contain dark:invert" />
             <span className="font-display text-lg tracking-widest">REIKI<span className="text-primary">.</span></span>
           </div>
           <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">

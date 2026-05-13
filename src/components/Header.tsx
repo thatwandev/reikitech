@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/reiki-tech-logo.png";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/site-config";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const links = [
   { id: "hero", label: "Home" },
@@ -24,7 +25,7 @@ export const Header = () => {
       <nav className="container mx-auto px-6 md:px-10 py-4">
         <div className="flex items-center justify-between gap-6">
           <button onClick={() => scrollTo("hero")} className="flex items-center gap-3">
-            <img src={logo} alt="Reiki Tech logo" className="h-9 w-9 object-contain invert" />
+            <img src={logo} alt="Reiki Tech logo" className="h-9 w-9 object-contain dark:invert" />
             <span className="font-display text-xl tracking-widest text-foreground">REIKI<span className="text-primary">.</span></span>
           </button>
 
@@ -41,19 +42,21 @@ export const Header = () => {
             ))}
           </ul>
 
-          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-6 tracking-[0.2em] uppercase text-xs">
-              Contact Us
-            </Button>
-          </a>
-
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-6 tracking-[0.2em] uppercase text-xs">
+                Contact Us
+              </Button>
+            </a>
+            <ThemeToggle />
+            <button
+              className="md:hidden p-2 text-foreground"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {open && (

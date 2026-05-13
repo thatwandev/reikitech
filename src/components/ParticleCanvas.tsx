@@ -34,6 +34,8 @@ export const ParticleCanvas = () => {
     let raf = 0;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.classList.contains("dark");
+      const particleColor = isDark ? "rgba(245, 243, 239, 0.45)" : "rgba(10, 10, 10, 0.35)";
       particles.forEach((p, i) => {
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
@@ -41,7 +43,7 @@ export const ParticleCanvas = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(245, 243, 239, 0.45)";
+        ctx.fillStyle = particleColor;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
