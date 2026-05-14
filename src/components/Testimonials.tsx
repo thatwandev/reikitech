@@ -12,9 +12,9 @@ const testimonials = [
   {
     quote:
       "Reiki Consulting reframed how our leadership team thinks about AI. The training was sharp, tailored, and immediately actionable.",
-    name: "Aisha R.",
-    role: "Chief Operating Officer",
-    company: "Regional Bank",
+    name: "ZULHAIDI A.",
+    role: "Chief Information Security Officer",
+    company: "EXIM Bank",
   },
   {
     quote:
@@ -26,9 +26,9 @@ const testimonials = [
   {
     quote:
       "Their IT advisory work helped us cut through years of legacy decisions. Strategy you can actually execute on.",
-    name: "Mei Ling T.",
-    role: "Group CIO",
-    company: "Manufacturing Holdings",
+    name: "SYAKIRA YEOH",
+    role: "Head, HR",
+    company: "CIMA",
   },
   {
     quote:
