@@ -8,14 +8,18 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-// Replace these with real training photos. Place files in src/assets and import them,
-// or use any public URL.
+import bengkelAi from "@/assets/trainings/bengkel-ai-bersama-uni-awam-putrajaya.jpg";
+import salesExecutive from "@/assets/trainings/sales-executive-ai-workshop-singapore.jpg";
+import aiMasteryHr from "@/assets/trainings/ai-mastery-for-hr-kuala-lumpur.jpg";
+import launchingCeremony from "@/assets/trainings/launching-ceremony-with-minister-of-education-kuala-lumpur.jpg";
+import securityPublicTalk from "@/assets/trainings/security-public-talk-bangkok.jpg";
+
 const photos = [
-  { src: "/placeholder.svg", caption: "Executive AI Workshop — Kuala Lumpur" },
-  { src: "/placeholder.svg", caption: "Technical Team Training — Singapore" },
-  { src: "/placeholder.svg", caption: "AI Strategy Roundtable — Petaling Jaya" },
-  { src: "/placeholder.svg", caption: "Corporate Masterclass — Cyberjaya" },
-  { src: "/placeholder.svg", caption: "IT Advisory Session — Penang" },
+  { src: bengkelAi, caption: "BENGKEL AI BERSAMA UNI AWAM - PUTRAJAYA" },
+  { src: salesExecutive, caption: "SALES EXECUTIVE AI WORKSHOP - SINGAPORE" },
+  { src: aiMasteryHr, caption: "AI MASTERY FOR HR - KUALA LUMPUR" },
+  { src: launchingCeremony, caption: "Launching Ceremony with Minister of Education - Kuala Lumpur" },
+  { src: securityPublicTalk, caption: "SECURITY PUBLIC TALK - BANGKOK" },
 ];
 
 export const Trainings = () => {
