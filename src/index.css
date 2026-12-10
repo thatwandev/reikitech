@@ -120,3 +120,30 @@
     100% { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Long-form posts use the serif already on the site, not the display face. */
+.blog-prose h1,
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  font-family: "DM Serif Display", serif;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.blog-prose pre {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+}
+
+.blog-prose :not(pre) > code {
+  background: hsl(var(--muted));
+  padding: 0.12em 0.35em;
+  font-weight: 500;
+}
+
+.blog-prose :not(pre) > code::before,
+.blog-prose :not(pre) > code::after {
+  content: none !important;
+}
