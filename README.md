@@ -71,3 +71,34 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Writing a blog post
+
+Posts are Markdown files. The site loads them at build time, so adding a post means adding a file. There is no CMS and no backend.
+
+1. Create a new Markdown file in `src/content/blog/`.
+2. Name the file with the URL slug you want, using lowercase letters, numbers, and hyphens. A file named `my-new-post.md` is published at `/blog/my-new-post`.
+3. Start the file with frontmatter between two `---` lines. These are the fields:
+   - `title` — the post title, shown on the card and on the post page.
+   - `date` — the publication date, written as `YYYY-MM-DD`. Newer dates are listed first.
+   - `category` — one of `Upskilling`, `Education`, `Business`, or `AI`.
+   - `excerpt` — one or two sentences for the card.
+   - `draft` — `true` hides the post from the site. `false` publishes it.
+4. Write the post in Markdown under the frontmatter. Headings, lists, links, and code blocks are rendered. HTML in the file is not rendered.
+5. Save the file. The dev server reloads it, and the next production build publishes it.
+
+```md
+---
+title: My post title
+date: 2026-12-10
+category: AI
+excerpt: One or two sentences for the card.
+draft: false
+---
+
+Write the post here, in Markdown.
+```
+
+`src/content/blog/example-how-to-write-a-post.md` is an example you can copy. Delete it when you no longer need it.
+
+A refresh on `/blog/my-new-post` works on GitHub Pages because the production build copies `index.html` to `404.html`. The deploy workflow is unchanged.
