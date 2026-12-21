@@ -6,3 +6,6 @@ export const WHATSAPP_DEFAULT_MESSAGE =
 
 export const buildWhatsAppUrl = (message: string = WHATSAPP_DEFAULT_MESSAGE) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+// Prototype flag: set to false to hide the Recent Trainings section and nav link.
+export const SHOW_RECENT_TRAININGS = true;
