@@ -20,7 +20,7 @@ const TrainingCard = ({ training, index }: { training: RecentTraining; index: nu
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="relative border border-border bg-background overflow-hidden flex flex-col h-full">
+    <article className="relative border border-border bg-background overflow-hidden flex flex-col lg:min-h-[25rem]">
       <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
       {training.photo ? (
         <div className="aspect-[4/3] overflow-hidden bg-secondary border-b border-border">
@@ -129,7 +129,7 @@ export const RecentTrainings = () => {
             })}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {visible.map((training, index) => (
               <TrainingCard key={training.id} training={training} index={index} />
             ))}
