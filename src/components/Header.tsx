@@ -4,10 +4,12 @@ import logo from "@/assets/reiki-tech-logo.png";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SHOW_RECENT_TRAININGS } from "@/lib/site-config";
 
 const links = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
+  ...(SHOW_RECENT_TRAININGS ? [{ id: "recent-trainings", label: "Recent" }] : []),
   { id: "trainings", label: "Trainings" },
   { id: "testimonials", label: "Testimonials" },
 ];

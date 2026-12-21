@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SHOW_RECENT_TRAININGS } from "@/lib/site-config";
 import {
   Carousel,
   CarouselContent,
@@ -38,7 +39,7 @@ export const Trainings = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
-              <p className="eyebrow mb-3">02 — Past Trainings</p>
+              <p className="eyebrow mb-3">{SHOW_RECENT_TRAININGS ? "03" : "02"} — Past Trainings</p>
               <h2 className="font-display text-5xl md:text-6xl">In The Room<span className="text-primary">.</span></h2>
             </div>
             <p className="font-serif-display italic text-muted-foreground max-w-md">

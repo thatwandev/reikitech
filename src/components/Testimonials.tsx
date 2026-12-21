@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SHOW_RECENT_TRAININGS } from "@/lib/site-config";
 import {
   Carousel,
   CarouselContent,
@@ -53,7 +54,7 @@ export const Testimonials = () => {
     <section id="testimonials" className="py-24 md:py-32 border-t border-border">
       <div className="container mx-auto px-6 md:px-10">
         <div className="max-w-4xl mx-auto text-center mb-14">
-          <p className="eyebrow mb-3">03 — Testimonials</p>
+          <p className="eyebrow mb-3">{SHOW_RECENT_TRAININGS ? "04" : "03"} — Testimonials</p>
           <h2 className="font-display text-5xl md:text-6xl">In Their Words<span className="text-primary">.</span></h2>
         </div>
 

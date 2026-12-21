@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { buildWhatsAppUrl } from "@/lib/site-config";
+import { buildWhatsAppUrl, SHOW_RECENT_TRAININGS } from "@/lib/site-config";
 
 export const Contact = () => {
   return (
     <section id="contact" className="py-24 md:py-32 border-t border-border bg-secondary/20">
       <div className="container mx-auto px-6 md:px-10">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="eyebrow mb-3">04 — Get In Touch</p>
+          <p className="eyebrow mb-3">{SHOW_RECENT_TRAININGS ? "05" : "04"} — Get In Touch</p>
           <h2 className="font-display text-5xl md:text-7xl mb-6">
             Train. Transform. <span className="text-primary">Lead.</span>
           </h2>
