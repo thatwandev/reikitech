@@ -71,3 +71,36 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Analytics setup
+
+Google Analytics 4 and Search Console are wired in, but **inert** until you paste real values. Nothing is sent to Google while the placeholders remain.
+
+### Google Analytics 4 (web traffic)
+
+1. Open [Google Analytics](https://analytics.google.com/) and create a GA4 property for Reiki Consulting.
+2. Add a **Web** data stream for `https://reikiconsulting.com`.
+3. Copy the stream’s **Measurement ID** (it looks like `G-ABC123XYZ`).
+4. Paste that ID in **`src/lib/site-config.ts` line 22**:
+
+   `export const GA4_MEASUREMENT_ID = "G-XXXXXXXXXX";`
+
+   Replace only `G-XXXXXXXXXX`. Leave the quotes. The comment on line 18 says `PASTE YOUR GA4 MEASUREMENT ID HERE`.
+5. Commit, and after this change is reviewed and deployed, open the site and confirm in DevTools → Network that `googletagmanager.com/gtag/js` loads.
+
+Until a real ID is pasted, the site does not load `gtag.js` and does not call `google-analytics.com`. Because this is a single-page app, route changes (for example `/` → another path) send a GA4 `page_view` without double-counting the first load.
+
+A cookie / consent banner is **not** included. If you later need Consent Mode (for example for EU visitors), that can be added separately.
+
+### Google Search Console (optional HTML tag)
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add a property for `https://reikiconsulting.com`.
+2. Choose the **HTML tag** verification method.
+3. Copy only the `content` value from the meta tag Google shows (not the whole tag).
+4. Paste that value in **`src/lib/site-config.ts` lines 35–36**, replacing `PASTE_YOUR_GOOGLE_SITE_VERIFICATION_CONTENT_HERE` on:
+
+   `export const GOOGLE_SITE_VERIFICATION = "PASTE_YOUR_GOOGLE_SITE_VERIFICATION_CONTENT_HERE";`
+
+5. After deploy, click Verify in Search Console.
+
+**DNS verification** is an alternative: add the TXT record Google gives you on `reikiconsulting.com`. That needs no code change.
